@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep: #0A1E14;
+  --color-forest: #1B4332;
+  --color-emerald: #2D6A4F;
+  --color-sage: #52B788;
+  --color-mint: #95D5B2;
+  --color-cream: #F0F7F4;
+  --color-gold: #D4A843;
+  --color-coral: #E07A5F;
+  --color-capital-human: #3A86FF;
+  --color-capital-social: #8338EC;
+  --color-capital-natural: #D62828;
+  --color-natural-soft: #FF6B6B;
+  --color-positive: #2DC653;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* === BASE === */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-deep);
+  color: var(--color-cream);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* === KEYFRAMES === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { opacity: 0; transform: translateY(100vh) scale(0); }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-10vh) scale(1.5); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === HERO BACKGROUND === */
+.hero-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(45, 106, 79, 0.3), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(27, 67, 50, 0.4), transparent),
+    radial-gradient(ellipse 100% 80% at 50% 100%, rgba(10, 30, 20, 1), transparent);
+}
+
+/* === PARTICLES === */
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--color-sage);
+  border-radius: 50%;
+  opacity: 0;
+  animation: float 8s ease-in-out infinite;
+}
+
+/* === SCROLL HINT === */
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--color-sage), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* === ABOUT GRADIENT === */
+.about-gradient {
+  background: linear-gradient(180deg, var(--color-deep) 0%, rgba(27, 67, 50, 0.15) 50%, var(--color-deep) 100%);
+}
+
+/* === SHOWCASE GRADIENT === */
+.showcase-gradient {
+  background: linear-gradient(180deg, var(--color-deep), rgba(27, 67, 50, 0.08), var(--color-deep));
+}
+
+/* === CALCULATOR GRADIENT === */
+.calculator-gradient {
+  background: linear-gradient(180deg, var(--color-deep), rgba(27, 67, 50, 0.1));
+}
+
+/* === QUOTE OVERLAY === */
+.quote-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(45, 106, 79, 0.1), transparent);
+}
+
+/* === FORM INPUTS === */
+.form-input {
+  background: rgba(10, 30, 20, 0.6);
+  border: 1px solid rgba(82, 183, 136, 0.2);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s;
+  width: 100%;
+}
+
+.form-input:focus {
+  border-color: var(--color-sage);
+  box-shadow: 0 0 20px rgba(82, 183, 136, 0.15);
+}
+
+.form-input option {
+  background: var(--color-deep);
+  color: var(--color-cream);
+}
+
+.form-input-coral {
+  background: rgba(10, 30, 20, 0.6);
+  border: 1px solid rgba(224, 122, 95, 0.2);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s;
+  width: 100%;
+}
+
+.form-input-coral:focus {
+  border-color: var(--color-coral);
+  box-shadow: 0 0 15px rgba(224, 122, 95, 0.15);
+}
+
+.form-input-coral option {
+  background: var(--color-deep);
+  color: var(--color-cream);
+}
+
+/* === DASHBOARD === */
+.dash-gradient-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-sage), transparent);
+}
+
+/* === WATERFALL BARS === */
+.waterfall-bar {
+  height: 100%;
+  border-radius: 4px;
+  position: absolute;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.waterfall-bar.pos {
+  background: linear-gradient(90deg, rgba(82, 183, 136, 0.8), var(--color-sage));
+  left: 50%;
+}
+
+.waterfall-bar.neg {
+  background: linear-gradient(270deg, rgba(224, 122, 95, 0.8), var(--color-coral));
+  right: 50%;
+}
+
+/* === CAPITAL BAR FILLS === */
+.bar-fill-human {
+  background: linear-gradient(90deg, var(--color-capital-human), #6BA3FF);
+}
+
+.bar-fill-social {
+  background: linear-gradient(90deg, var(--color-capital-social), #A855F7);
+}
+
+.bar-fill-natural {
+  background: linear-gradient(90deg, var(--color-coral), var(--color-natural-soft));
+}
+
+/* === CAPITAL CARD BORDERS === */
+.card-border-produced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-gold);
+  z-index: 1;
+}
+
+.card-border-human::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-capital-human);
+  z-index: 1;
+}
+
+.card-border-social::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-capital-social);
+  z-index: 1;
+}
+
+.card-border-natural::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-coral);
+  z-index: 1;
+}
